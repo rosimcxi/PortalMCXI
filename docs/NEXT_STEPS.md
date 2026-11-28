@@ -30,3 +30,44 @@ Původní zadání baseline bylo source dokončeno přes PR #4 a ověřeno dvěm
 ## Otevřené informace
 
 Live Contabo topologie, RFU transport a quota adapter, produkční autentizace, zdroje tržních dat a osobní profil. Křepice/Europe-Prague jsou kontext, ne náhrada ověřených souřadnic; datum narození nelze domýšlet.
+
+
+## Aktualizovaný návrh plánu — Personal Control Center / Deep Research 2.1.0 (2026-11-28)
+
+`STATUS=PROPOSED; OWNER=Roman; RESEARCH=PARTIAL; IMPLEMENTATION=NOT_STARTED_BY_THIS_CHANGE`
+
+Níže uvedená posloupnost je kandidát nového plánu; po review a schválení zpřesňuje historické pořadí v tomto dokumentu, zachovává jeho bezpečnostní podmínky a neotevírá znovu již ověřené části baseline bez nové evidence. Cíl a rozsah vlastní [PROJECT_CONTROL.md](PROJECT_CONTROL.md), integrační smlouvu [RFU_INTEGRATION.md](RFU_INTEGRATION.md). Pracovní úkoly evidovat v existujících autoritách, ne v této tabulce jako paralelní frontě.
+
+| Etapa | Priorita / odpovědnost | Závislosti a výstup / exit gate |
+|---|---|---|
+| F0 — dokumentace a výzkum | P0 / koordinace a review | Dohledat původní plné zadání 26/30/21; inventura dokumentace, Issues/PR, skutečné verze, plánovače, HW, cloud/AI služby a rizika; porovnání A/B/C a nezávislé review. Výsledek: zvolený scope a akceptace, source SHA a evidence, ne pouze prohlášení. |
+| A1 — minimální funkční RFU | P0 / RFU #502, #272 | Ověřit runtime HPA/Contabo, verze, readiness, registry a aktuální dostupnost; po příslušných gatech RFU canary a skutečné vhodné úlohy, žádný Portal RFU job před quota PASS. |
+| A2 — komunikační cyklus | P0 / RFU #502, #791 | Bezpečný autentizovaný A24D intake, durable ACK, idempotency, work/claim/start/run/result/receipt/readback; ztracený ACK a restart bez duplicity, zdrojový test nestačí. |
+| A3 — trvalá automatizace | P0 / RFU #502 | Po schválených aktivacích doložit 48 h reprezentativní práce, GHA i worker cestu, nejméně dva způsobilé vykonavatele, recovery a měřený přínos dle #502. Nečeká na celý RFU 12.1.1 ani všechny HW. Release vede vlastní gate #823. |
+| B0 — bezpečný Portal baseline | P0 / PortalMCXI | Ověřit rotaci historicky exponovaných údajů bez zveřejnění hodnot, autentizaci/autorizaci, current HEAD a Contabo/DB/proxy stav bezpečnou autorizovanou cestou. PR #4 historicky source/CI PASS; necvičit totéž bez změny vstupů. |
+| B1 — Moje práce a plán, READ_ONLY | P0 / PortalMCXI + RFU #283 | Po bezpečnostní kontrole použít dostupné kanonické projekce; hlavní stránka s rozhodnutími, blokacemi, projekty, úkoly, schůzkami, prioritou, termíny, stavem, % jen s jmenovatelem, odkazy a refresh; shoda PC/tablet/mobil, žádné mock údaje jako živá data. |
+| B2 — dokumentace, komunikace a výsledky | P1 / PortalMCXI + Storage/Session Registry | Autorizované zdrojové odkazy, verze, revize zadání/výsledků, katalog cloudu, dostupné odkazy relací a návrat ověřeného výsledku. Žádné přímé zrcadlení živých DB, soukromých chatů nebo neověřených dat. |
+| B3 — osobní centrum a plánovače | P1 / PortalMCXI | Inventura aktivních/neaktivních/jednorázových/duplicitních reportů a vlastníků, kalendář, počasí, finance, aktuality, ranní/večerní přehledy, horoskopy/tatvy, Home Assistant. Collectory mimo request, business perzistence a bezpečný profil. |
+| B4 — autorizované ovládání | P1 / PortalMCXI + RFU | Pouze po prokázané 30% kvótě, schváleném kontraktu a bezpečnostní akceptaci; typovaný allowlisted handoff a návrat výsledku. Bez nového scheduleru/registry/writeru. |
+| F5 — efektivita a stabilizace | P2 / Process Coach/PES | Ověřit provider capabilities a omezení předplatných, použití existujícího GHA/AGY/Cline/Gemini/ChatGPT/Dot/firemní a lokální AI podle trust/cost/capability. Měřit ověřené dokončení, čekání, stáří blokací, využití, chyby a lidské zásahy. |
+
+A a B jsou paralelní pracovní proudy, B1 nečeká na živý write transport A2; B4 závisí na A2 a quota PASS. Oprávnění, target readiness, reálné závislosti a nezávislý výzkum rozhodují o přesném pořadí. Před mutací musí být dokumentace schválena a ověřena její aktuálnost; zdrojová změna na větvi není produkční povolení.
+
+### Porovnání variant k nezávislému review
+
+- A: rozšířit RFU Web jako rychlý technický mezistav (reuse, méně UI integrace; slabší osobní/business část).
+- B: PortalMCXI hlavní uživatelský portál, RFU Web detailní technický subsystém (preferovaný dlouhodobý kandidát, náklady na projekce a bezpečnostní hranici).
+- C: externí dashboardy/plánovače (jen při doložené výhodě, bez druhé RFU authority, s vyhodnocenými náklady a privacy).
+- Pracovní doporučení A -> B. Hotovo %, dosud strávený čas a zbývající čas u A/B/C zatím NEZMĚŘENO/NELZE SPOLEHLIVĚ ODHADNOUT: chybí jednotná acceptance baseline, runtime inventura a odhady práce. Po F0 uvést per variant jmenovatel, skutečně měřený čas, interval s předpoklady a oddělené čekání na schválení.
+
+### Evidence a otevřené mezery z 28. 11.
+
+- RFU #915 a #916 merged; zdrojové testy/CI podle PR, ne živá aktivace. #823 a #914 DRAFT; #911 fail-closed preflight; ověřovat current SHA před prací.
+- Portal: [App.jsx](../frontend/src/App.jsx) jednoduchý root pohled; [MorningInfoService](../backend/PortalMCXIBackend/Services/MorningInfoService.cs) volá externí zdroje při requestu; [UkolnicekEndpoints](../backend/PortalMCXIBackend/Endpoints/UkolnicekEndpoints.cs) používá in-memory ukázkovou kolekci. Tyto nálezy nepředstavují runtime test. Reuse existující Info modul, ne automaticky duplicitu.
+- Historický zdroj [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) upozorňuje na rotaci údajů; aktuální rotace, autentizace, Contabo deployment, DB, RFU readback a runtime kvóta NOT_VERIFIED.
+- Bodový audit automatizací ukazuje potřebu konsolidace. Inventura dalších poskytovatelů a úplný seznam plánů, stejně jako plné zadání výzkumu a nezávislé AI review zůstávají otevřené; bez vymýšlení chybějících položek.
+- Navržené UX/SLO viz [RFU_INTEGRATION.md](RFU_INTEGRATION.md). Procento a termín vypočítávat až z explicitních kriterií, stavu a kapacity; SOURCE_MERGED/TESTED_CI != TESTED_TARGET != ACCEPTED. Výzkum ani tato dokumentace neprokazují živý dispatch, deploy, automatizační běh či produkční připravenost.
+
+### Test a návrat
+
+F0 dokumentační review: odkazy, vlastníci, shoda s ROOT/RFU kontrakty, zachování historie a 30% politiky, scope a úplnost zadání; následně focused test per změněný kontrakt. B1 ověřit shodu zdroj/projekce, fresh/stale/partial, mobil/desktop, read-only/no-write a autorizaci, výkonnost až na měřeném cíli. A2/A3/B4 použít failure cases a evidence dle #502 a integrační smlouvy. Při FAIL zastavit závislou aktivaci, zachovat předchozí baseline, nezahajovat duplicitní práci; návrat dokumentačního kandidáta samostatným revertem po review, runtime rollback pouze podle platných provozních smluv a AC.

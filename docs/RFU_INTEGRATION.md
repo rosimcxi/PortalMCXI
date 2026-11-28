@@ -40,3 +40,33 @@ Portal veřejná UI/API za stávající proxy podle potvrzeného Contabo stavu. 
 5. UI pravdivě rozlišuje CONFIGURED, READY, RUNNING, ERROR, STALE a UNKNOWN.
 
 Převzaté JSON kontrakty jsou reference RFU, ne aktivní deployment konfigurace Portalu.
+
+
+## Personal Control Center — integrační cílový návrh 2026-11-28
+
+`STATUS=PROPOSED; RESEARCH=2.1.0; NO_RUNTIME_ACTIVATION=YES`
+
+### Jeden komunikační cyklus a jedna evidence
+
+`Chat/authorized Portal action -> A24D / approved intake -> RFU-MAIN -> A24 / Execution Hub -> eligible worker/provider -> Run/Event/Evidence -> existing Storage/result receipt -> readback -> Chat / Portal / RFU Web`.
+
+A24D je vstup/výstup, ne druhý scheduler ani bypass durable fronty. Přijetí není start a start není dokončení. Využít existující request_id/idempotency, WORK_ID (Queue Item), Global Task Card, revizi zadání, Session Registry, run a evidence identity, kde jsou dostupné v aktuálním kontraktu. Stav registrace relace není evidence běžící úlohy. Ztracený ACK řešit dohledáním existujícího požadavku, ne automatickým druhým dispatch; nejasný vedlejší účinek vyžaduje reconciliation. Live ChatGPT/MCP/issue-comment transport ani jeho oprávnění nejsou prokázány. Nikdy nezaměnit platný fingerprint nebo GitHub actor za autentizovaný ChatGPT principal.
+
+Preferovat úzké autorizované čtecí projekce RFU Web z [Execution/Operations](https://github.com/rosimcxi/rfu/blob/main/docs/web/EXECUTION_OPERATIONS.md) a [Unified Execution](https://github.com/rosimcxi/rfu/blob/main/docs/automation/UNIFIED_EXECUTION_AND_TASK_MANAGEMENT_AUTHORITY.md). Ze zdroje jsou deklarované GET /api/queue, /api/operations/orchestration-tree, /api/operations/task-cards, /api/operations/task-card, /api/operations/sessions, /api/operations/external-bindings, /api/operations/efficiency a /api/operations/unified-overview. Skutečné dostupnosti, role, verze, síťové hranice a response schema ověřit na targetu; neslibovat neověřenou endpoint funkci. Portal nečte interní SQLite přímo. Read-only projekci lze připravovat bez RFU Portal dispatch; pokud čtení samo vyžaduje RFU job, platí 30% guard.
+
+Kalendáře, plánovače, dokumenty, GitHub a autorizované cloudy připojovat přes jejich skutečné podporované čtecí kontrakty. Integrace nesmí obcházet scopes, kvóty, klasifikaci a storage policy. Metadata a povolené odkazy mají přednost před kopírováním obsahu. Osobní a citlivá pracovní data oddělit rolemi, kontextem, projekcí i cache; žádná veřejná RFU provozní data, secrets, neomezené shell/API proxy nebo živá SQLite synchronizace. Vypnutí integrace / odvolání oprávnění musí znepřístupnit příslušnou projekci. Před publikací neveřejného obsahu ověřit autentizaci a autorizaci, včetně přímých URL a API.
+
+### Rychlý dashboard a čerstvost
+
+Při otevření hlavní stránky číst připravený snapshot/projekci. Collectory aktualizují normalizované zdroje mimo HTTP request uživatele prostřednictvím povoleného existujícího plánování; nespouštět nový scheduler. Tlačítko Obnovit vše využije existující obnovu a rychle zobrazí poslední platná data, průběh a časy jednotlivých zdrojů. Současné refresh požadavky slučovat, pomalý/selhávající zdroj neblokuje celou stránku. Zobrazit STALE/UNKNOWN/PARTIAL a důvod, nikoli fiktivní nuly nebo online stav.
+
+Navržené cíle, dosud neměřené: připravené hlavní UI p95 do 2 s při definovaném reprezentativním mobilním/desktop přístupu; ruční obnova dostupných zdrojů do 15 s (jinak průběžný status); běžná čerstvost projektových dat do 5 min. Intervaly jsou konfigurací podle možností zdroje a jeho rate limits: běhy 15–60 s, fronta/workery 30–60 s, projekty 2–5 min, kalendáře 5 min, dokumenty/výstupy 5–15 min, počasí 30 min, zprávy 30–60 min, finanční údaje podle času zveřejnění a licence, horoskopy denně, tatvy výpočtem podle času a ověřeného sunrise, ostatní reporty podle skutečného plánu. Každá položka má source_ref, observed_at, refreshed_at, freshness/status a reason; časy ukládat konzistentně, zobrazit v uživatelské zóně. Návrhová pole mapovat na existující datové smlouvy před implementací.
+
+### Akceptační kontrola integrace
+
+- Jeden skutečný WORK_ID je dohledatelný od zadání přes ACK, claim, start, výsledek, ověření, receipt a readback ve Webu/Portalu i dostupné chatové cestě. Bez ověřeného transportu používat pouze poctivě označený autorizovaný ruční handoff.
+- Projekce na různých zařízeních se shodují v identitě, stavu a provenance; nezavádějí vlastní Queue ani druhý task status.
+- Stale data, timeout, odvolaná oprávnění, nesprávná identita, kvóta, duplicita a outage vedou k bezpečnému stavu; cache nemění zdroj pravdy.
+- Dokument a výsledek se otevře přes autorizovanou referenci; ověření přístupu, checksum/receipt a klasifikace; nedostupná evidence zůstane NOT_VERIFIED.
+- 30% politika zůstává beze změny. Doložit atomické admission, vážený rozpočet včetně retry/child/AI, měření a fail-closed. Před PASS žádný Portal RFU job, ani obcházení přímým workerem.
+- Rollback nové UI/projekce: deaktivovat novou navigaci/adaptér, zachovat předchozí funkce, nedotknout se canonical RFU stavu. DB migrace a produkční zásahy až s vlastní schválenou zálohou, rollbackem a AC.
