@@ -50,3 +50,18 @@ Tatvy navázat na skutečný místní východ Slunce. Numerologie, tatvy a kondi
 - [Projektové instrukce](../AGENTS.md)
 
 Staré návody pro Azure/systemd/PM2/Docker a generovací skripty jsou podklady. Před jejich použitím je nutné ověřit aktuální skutečnost; žádný z nich tímto přenosem nebyl potvrzen jako produkční postup.
+
+## Cílové osobní řídicí centrum – FASTTRACK A (2026-11-28)
+
+Návrh navazuje na RFU & Personal Control Center – Deep Research 2.1.0 a Romanovo rozhodnutí pokračovat variantou A. Jde o zpřesnění cíle a etap, nikoli o tvrzení, že celý výzkum, nasazení nebo runtime integrace jsou dokončeny. Dříve schválené moduly včetně MorningInfo a Sbírek zachovat.
+
+PortalMCXI je hlavní lidský vstup pro každodenní práci, plánování a komunikaci s AI. RFU Web je samostatné technické a provozní centrum; nesmí být závislé na dostupnosti Portalu. Portal používá existující RFU kontrakty, nikoli vlastní paralelní RFU autority. Vstupní stránka **Moje práce a plán** obsahuje:
+- dnešní a budoucí úkoly, schůzky, plánované činnosti, závislosti, priority, termíny, čekající rozhodnutí a blokace;
+- projekty RFU (včetně FULL 12.1.1), A24, A24D, RFU Web, dokumentace, AI Knowledge a PortalMCXI, s drill-down na jejich existující Issue/PR/Work/Run/Evidence; další projekty lze přidat bez nového backendu;
+- komunikaci s AI: zadání, upřesnění, předání práce, ACK, průběh, výsledek, odkazy na výstupy a zpětné čtení; žádné předstírání přijetí práce nebo dokončení;
+- rozcestník řídicích dokumentů, manuálů, postupů, činností, znalostí, výstupů a cloudových odkazů;
+- samostatné osobní dashboardy: kalendář, aktuality, počasí, měny, kovy, astronomie, horoskopy, tatvy, numerologie, kondiciogram, sbírky a existující plánované přehledy. Esoterický obsah jasně oddělit od faktických dat.
+
+Zobrazovat stav, datum zdroje, důkaz, blokaci a další krok. Procento uvádět jen při doloženém jmenovateli (schválené DoD nebo pokrytí testů, vždy s označením typu), jinak UNKNOWN. Termín oddělit na potvrzený, plánovaný a neznámý. Nedostupný zdroj neblokuje ostatní části. Osobní a firemní data izolovat; soukromé záznamy, autentizační údaje a neveřejné výsledky nepublikovat v GitHubu ani bez oprávnění do osobního cloudu.
+
+Technická realizace zůstává React + jedno .NET 10 API + PostgreSQL. Read-only projekce a cache nejsou autoritativní RFU stav. Limit 30 % RFU a AC zůstávají závazné. [Integrace](RFU_INTEGRATION.md) a [etapový plán](NEXT_STEPS.md) určují způsob postupu. RFU strana: [#149](https://github.com/rosimcxi/rfu/issues/149), [#283](https://github.com/rosimcxi/rfu/issues/283), [#729](https://github.com/rosimcxi/rfu/issues/729), [#900](https://github.com/rosimcxi/rfu/issues/900), [#502](https://github.com/rosimcxi/rfu/issues/502).

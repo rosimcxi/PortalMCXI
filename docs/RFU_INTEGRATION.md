@@ -40,3 +40,13 @@ Portal veřejná UI/API za stávající proxy podle potvrzeného Contabo stavu. 
 5. UI pravdivě rozlišuje CONFIGURED, READY, RUNNING, ERROR, STALE a UNKNOWN.
 
 Převzaté JSON kontrakty jsou reference RFU, ne aktivní deployment konfigurace Portalu.
+
+## Personal Control Center – čtecí a komunikační projekce (2026-11-28)
+
+Návrh FASTTRACK A; zdrojová inventura RFU na 1a2b0cf9d538135506fc1ba098113f648a7ce535. RFU již deklaruje GET /api/queue, /api/work-lifecycle, /api/operations/orchestration-tree, /api/operations/task-cards, /api/operations/task-card, /api/operations/sessions, /api/operations/external-bindings, /api/operations/efficiency a /api/operations/unified-overview. Jde o source evidence, nikoliv potvrzení dostupnosti na Contabo/HPA. Viz [Execution Operations](https://github.com/rosimcxi/rfu/blob/1a2b0cf9d538135506fc1ba098113f648a7ce535/docs/web/EXECUTION_OPERATIONS.md).
+
+RfuAdapter nejprve čte omezenou, autorizovanou projekci. Před nasazením ověřit runtime identitu, autentizaci, skutečné metody a schema odpovědi. Každý záznam má source, source_ref, observed_at, freshness, stav, reason_code a dostupnou identitu práce/evidence. UNKNOWN není nula ani OK; last_good a last_attempt zůstávají oddělené. Agregace nesmí zpřístupnit interní nebo osobní data neoprávněnému uživateli.
+
+Cílový refresh: work/worker 30–60 s, projekty 2–5 min, kalendář 5 min, dokumentace po změně zdroje, výsledek po dokončení, osobní obsah podle existujícího rozvrhu. Hodnoty jsou návrhové SLO k ověření měřením, nikoli již nasazený plánovač. Ruční Refresh čte připravenou projekci a případnou autorizovanou bounded obnovu deduplikuje. Nevyvolává plošné collectory, AI inference ani nové dispatch bez podmínek. Při výpadku ukázat poslední validní data s časem, STALE a konkrétní důvod. Výsledky/odkazy se čtou přes existující evidence a storage handoff, žádný druhý cloud writer. Citlivá data se nezrcadlí bez příslušného souhlasu.
+
+Komunikační cesta: uživatelské zadání -> schválený typovaný RFU intake -> canonical WORK_ID -> ACK/Run -> průběh -> výsledek/evidence -> čtecí projekce do Portalu. Dokud transport, kvóta a autorizace nejsou prokázány, zůstává odeslání BLOCKED/NOT_VERIFIED. Pouhé uložení zadání nebo vytvoření Issue není ACK ani execution. Použít existující global task card a canonical evidence; neimplementovat novou A24D frontu, scheduler či druhý registr. Dot/AI jsou konzumenti a asistenti, nikoliv nová transakční autorita. Oprávnění k mutaci vychází z existujících AC pravidel.
