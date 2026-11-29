@@ -30,3 +30,20 @@ Původní zadání baseline bylo source dokončeno přes PR #4 a ověřeno dvěm
 ## Otevřené informace
 
 Live Contabo topologie, RFU transport a quota adapter, produkční autentizace, zdroje tržních dat a osobní profil. Křepice/Europe-Prague jsou kontext, ne náhrada ověřených souřadnic; datum narození nelze domýšlet.
+
+## FASTTRACK A – aktuální etapový plán (2026-11-28)
+
+Tento plán doplňuje dřívější pořadí podle nového cíle osobního řídicího centra. Staré kroky zachovává jako historii či otevřené závislosti; baseline doložený PR #4 neopakovat. Zkontrolovat také evidence handoff v merged PR #5 a otevřený modul Sbírky #2/#3; neoznačovat je automaticky jako provozně dokončené.
+
+| Etapa | Priorita | Nejmenší výstup | Akceptace / blokace |
+|---|---|---|---|
+| P0-A | P0 | Zpřesnění PROJECT_CONTROL, RFU_INTEGRATION a plánu | dokumentační review, odkazy, no-loss; žádný runtime zásah |
+| P0-B | P0 | Ověření 30% admission a skutečných RFU/Contabo kontraktů | bez ověřené kvóty žádný RFU Portal dispatch; rotace dříve exponovaných údajů a target topologie stále vyžadují důkaz |
+| P1-A | P0 | Read-only Moje práce a plán, zpočátku dostupné projekce | zobrazení stavu, priorit, termínů, evidence a UNKNOWN; žádný falešný live stav; syntetické fixture + exact-head CI |
+| P1-B | P1 | Evidence, dokumenty, MAN/Wiki, zadání a výsledky | zdrojové odkazy, autorizovaný readback, freshness; využít existující RFU Storage |
+| P2-A | P1 | Komunikace a bezpečné předávání práce | skutečný intake -> WORK_ID -> ACK -> Run -> result -> readback, idempotence, AC a kvóta |
+| P2-B | P1 | Kalendář a naplánované přehledy | jeden zdroj plánování, izolace osobních údajů, bez duplicitních spouštěčů |
+| P3 | P2 | Stávající Info a Sbírky rozvíjet po slices | persistence, historická data, licencované zdroje, soukromý import, oddělené collectory; zachovat původní UI |
+| P4 | P2 | Cílové ověření a nasazení | bezpečné autentizační hranice, backup/rollback, skutečný Contabo target a samostatné AC |
+
+Pro jednotlivé etapy evidovat owner, Issue/PR, source SHA, DoD, status, blocker, další krok a termín; neznámé údaje zůstanou UNKNOWN. Při změnách RFU dokumentů koordinovat #149/#283/#729/#900 a nepřepisovat RFU ROOT z Portalu. Není schválen deployment, DB APPLY, RFU dispatch ani změna kvóty. Přesná data termínů se doplní až po ověřené dostupnosti a rozsahu práce.
